@@ -21,3 +21,4 @@ I also researched into neural network structures and learnt about MLP (Multi Lay
 
 Created the hidden neurons using ReLu and the output neuron using sigmoid. Tested with the training data and got 1.0 every time due to the large wordcount skewing the other measures. 
 
+Researched about backpropagation and decided to choose a simplified version instead of using true backpropagation, however when I implemented it the entire neural network crashed because of the similarity of updating all the neurons meant that the features were being treated similarly producing inaccurate predictions. 
