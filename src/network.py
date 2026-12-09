@@ -83,8 +83,6 @@ def forwardPass(email,weights):
         weights["hb6"]
     )
 
-    print(h1,h2,h3,h4,h5,h6)
-
     #output 
     prediction = sigmoid(
         h1 * weights["h1_o1"] + 
@@ -96,4 +94,29 @@ def forwardPass(email,weights):
         weights["ob"]
     )
 
-    return prediction
+    return prediction,[h1,h2,h3,h4,h5,h6]
+
+def trainModel(features,results,weights):
+    learningRate = 0.1
+
+    for epoch in range(100):
+        for i in range(len(features)):
+
+            prediction, hidden = forwardPass(
+                features[i],
+                weights
+            )
+
+            actual = results[i]
+
+            error = actual - prediction
+
+            weights["h1_o1"] += learningRate * error * hidden[0]
+            weights["h2_o1"] += learningRate * error * hidden[1]
+            weights["h3_o1"] += learningRate * error * hidden[2]
+            weights["h4_o1"] += learningRate * error * hidden[3]
+            weights["h5_o1"] += learningRate * error * hidden[4]
+            weights["h6_o1"] += learningRate * error * hidden[5]
+            weights["ob"] += learningRate * error   
+    
+    return weights
