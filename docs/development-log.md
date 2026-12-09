@@ -17,3 +17,7 @@ Learned about the csv library and the methods that come with it (DictReader, nex
 I also researched into neural network structures and learnt about MLP (Multi Layer Perceptron) which consists for 1-2 hidden layers with around 16-512 neurons each using ReLu activations. Decided to start with a simple version having 7 input neurons with a hidden layer consisting of 6 neurons feeding into an output.
 (7 -> 6 -> 1)
 
+### 09/12/2026
+
+Created the hidden neurons using ReLu and the output neuron using sigmoid. Tested with the training data and got 1.0 every time due to the large wordcount skewing the other measures. 
+
